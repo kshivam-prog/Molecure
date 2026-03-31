@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pandas
+numpy
+rdkit
+xgboost
+shap
+scikit-learn
+joblib
+requests
+matplotlib
+seaborn
+framer-motion
+lucide-react
+recharts
+axios
