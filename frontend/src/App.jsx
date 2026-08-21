@@ -22,29 +22,18 @@ const App = () => {
   });
   const reportRef = useRef(null);
 
-  /**
-   * saveHistory
-   * Persists analyzed compounds to LocalStorage for session continuity.
-   * @param {Array} updated - The updated history array to save.
-   */
   const saveHistory = (updated) => {
     setHistory(updated);
     localStorage.setItem('molecure_history', JSON.stringify(updated));
   };
 
-  /**
-   * handlePredict
-   * Orchestrates the chemical analysis workflow.
-   * 1. Validates input state.
-   * 2. Calls backend inference engine via Axios.
-   * 3. Updates global state and local history.
-   */
   const handlePredict = async () => {
     if (!smiles.trim()) return;
     setLoading(true);
     setError(null);
     try {
-      const res = await axios.post('http://localhost:8000/predict', { smiles });
+      const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+      const res = await axios.post(`${API_URL}/predict`, { smiles });
       setData(res.data);
       const entry = { ...res.data, timestamp: new Date().toISOString() };
       saveHistory([entry, ...history]);
@@ -55,11 +44,6 @@ const App = () => {
     }
   };
 
-  /**
-   * downloadPDF
-   * Generates a multi-page A4 report by rasterizing the analysis dashboard.
-   * Uses html2canvas for high-fidelity element capture and jsPDF for document assembly.
-   */
   const downloadPDF = async () => {
     if (!reportRef.current) return;
     const canvas = await html2canvas(reportRef.current, {
